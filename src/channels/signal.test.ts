@@ -53,15 +53,19 @@ function readStdinLines(): string[] {
 // ── Tests ──────────────────────────────────────────────────────────────────
 
 describe('SignalChannel', () => {
-  let onMessage: import('../types.js').OnInboundMessage & ReturnType<typeof vi.fn>;
-  let onChatMetadata: import('../types.js').OnChatMetadata & ReturnType<typeof vi.fn>;
+  let onMessage: import('../types.js').OnInboundMessage &
+    ReturnType<typeof vi.fn>;
+  let onChatMetadata: import('../types.js').OnChatMetadata &
+    ReturnType<typeof vi.fn>;
   let channel: import('./signal.js').SignalChannel;
 
   beforeEach(async () => {
     vi.useFakeTimers();
 
-    onMessage = vi.fn() as import('../types.js').OnInboundMessage & ReturnType<typeof vi.fn>;
-    onChatMetadata = vi.fn() as import('../types.js').OnChatMetadata & ReturnType<typeof vi.fn>;
+    onMessage = vi.fn() as import('../types.js').OnInboundMessage &
+      ReturnType<typeof vi.fn>;
+    onChatMetadata = vi.fn() as import('../types.js').OnChatMetadata &
+      ReturnType<typeof vi.fn>;
 
     // Import fresh instance each time
     const { SignalChannel } = await import('./signal.js');
@@ -283,9 +287,9 @@ describe('SignalChannel', () => {
 
   it('rejects sendMessage when not connected', async () => {
     // channel is freshly created but connect() has not been called
-    await expect(channel.sendMessage('signal:+15559876543', 'Hi')).rejects.toThrow(
-      'not connected',
-    );
+    await expect(
+      channel.sendMessage('signal:+15559876543', 'Hi'),
+    ).rejects.toThrow('not connected');
   });
 
   // ── disconnect ────────────────────────────────────────────────────────────
@@ -313,7 +317,11 @@ describe('SignalChannel', () => {
     try {
       const { getChannelFactory } = await import('./registry.js');
       const factory = getChannelFactory('signal');
-      const result = factory?.({ onMessage, onChatMetadata, registeredGroups: () => ({}) });
+      const result = factory?.({
+        onMessage,
+        onChatMetadata,
+        registeredGroups: () => ({}),
+      });
       expect(result).toBeNull();
     } finally {
       if (saved !== undefined) process.env.SIGNAL_PHONE_NUMBER = saved;
@@ -326,7 +334,11 @@ describe('SignalChannel', () => {
       const { getChannelFactory } = await import('./registry.js');
       const { SignalChannel } = await import('./signal.js');
       const factory = getChannelFactory('signal');
-      const result = factory?.({ onMessage, onChatMetadata, registeredGroups: () => ({}) });
+      const result = factory?.({
+        onMessage,
+        onChatMetadata,
+        registeredGroups: () => ({}),
+      });
       expect(result).toBeInstanceOf(SignalChannel);
     } finally {
       delete process.env.SIGNAL_PHONE_NUMBER;

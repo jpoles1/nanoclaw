@@ -148,10 +148,19 @@ export class SignalChannel implements Channel {
     };
 
     this.opts.onMessage(chatJid, newMsg);
-    this.opts.onChatMetadata(chatJid, timestamp, undefined, 'signal', !!groupId);
+    this.opts.onChatMetadata(
+      chatJid,
+      timestamp,
+      undefined,
+      'signal',
+      !!groupId,
+    );
   }
 
-  private sendRpc(method: string, params: Record<string, unknown>): Promise<unknown> {
+  private sendRpc(
+    method: string,
+    params: Record<string, unknown>,
+  ): Promise<unknown> {
     return new Promise((resolve, reject) => {
       if (!this.proc?.stdin || !this.connected) {
         reject(new Error('[signal] not connected'));
@@ -159,7 +168,8 @@ export class SignalChannel implements Channel {
       }
       const id = ++this.requestId;
       this.pendingRequests.set(id, { resolve, reject });
-      const request = JSON.stringify({ jsonrpc: '2.0', method, params, id }) + '\n';
+      const request =
+        JSON.stringify({ jsonrpc: '2.0', method, params, id }) + '\n';
       this.proc.stdin.write(request, (err) => {
         if (err) {
           this.pendingRequests.delete(id);
